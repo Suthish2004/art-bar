@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 import { calculatePortraitPrice, estimateDelivery, formatPrice, peopleOptions, portraitFinishes, portraitSizes, type Portrait } from "../../data/portraits";
-import { ART_BAR_WHATSAPP_NUMBER } from "../../lib/config";
+import { openWhatsApp } from "../../lib/whatsapp";
 
 type InitialSelection = { size?: string; finish?: string; people?: string };
 type FormValues = { name: string; whatsapp: string; email: string; address: string; city: string; state: string; pincode: string; note: string };
@@ -54,14 +54,14 @@ export function PortraitOrderForm({ portrait, initialSelection }: { portrait: Po
     const { next, phone } = validate();
     if (Object.keys(next).length > 0) return;
     const message = [
-      "Hi ART BAR 👋", "", "I would like to place a portrait order.", "",
+      "Hi ART BAR,", "", "I would like to place a portrait order.", "",
       `Portrait: ${portrait.title}`, `Size: ${size.label}`, `Finish: ${finish.label}`, `People: ${people}`, "",
       `Estimated Price: ${formatPrice(price.total)}`, "", "Customer Details:",
       `Name: ${values.name.trim()}`, `WhatsApp: ${phone}`, `Email: ${values.email.trim() || "Not provided"}`, "",
       "Address:", values.address.trim(), `${values.city.trim()}, ${values.state.trim()}`, values.pincode.trim(), "",
       "Note:", values.note.trim() || "Please contact me to confirm the order.", "", "Thank you."
     ].join("\n");
-    window.open(`https://wa.me/${ART_BAR_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    openWhatsApp(message);
   }
 
   return <section className="order-layout shell">

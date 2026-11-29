@@ -20,7 +20,7 @@ export function LessonView({ course, lessonSlug }: { course: Course; lessonSlug:
     <p className="lesson-description">{lesson.description}</p>
     <div className="lesson-video" role="img" aria-label="Video lesson placeholder"><div><span aria-hidden="true">▶</span><p>VIDEO LESSON</p><small>A lesson player will be added when ART BAR video content is ready.</small></div></div>
     <div className="lesson-content"><p className="eyebrow">TODAY&apos;S PRACTICE</p><p>{lesson.content}</p></div>
-    <div className="lesson-actions"><button className={`button ${isComplete ? "button-outline" : "button-dark"}`} type="button" disabled={loading || isComplete} onClick={() => markComplete(lesson.slug)}>{isComplete ? "✓ Completed" : "Mark as Complete"}</button><span>{lesson.duration} · Lesson {index + 1} of {lessons.length}</span></div>
+    <div className="lesson-actions"><button className={`button ${isComplete ? "button-outline" : "button-dark"}`} type="button" disabled={loading || isComplete} onClick={() => markComplete(lesson.slug)}>{isComplete ? "✓ Completed" : "Mark as Complete"}</button><span>{lesson.duration ? `${lesson.duration} · ` : ""}Lesson {index + 1} of {lessons.length}</span></div>
     <nav className="lesson-navigation" aria-label="Lesson navigation"><div>{previous && <Link href={`/student/courses/${course.slug}/lessons/${previous.slug}`}><span>Previous lesson</span><strong>← {previous.title}</strong></Link>}</div><div>{next && <Link href={`/student/courses/${course.slug}/lessons/${next.slug}`}><span>Next lesson</span><strong>{next.title} →</strong></Link>}</div></nav>
   </article>;
 }
