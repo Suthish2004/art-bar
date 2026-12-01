@@ -11,7 +11,7 @@ stage('build docker'){
 steps{
 script{
 echo "Building Docker image for ART BAR from GitHub source..."
-sh "docker build -t art-bar-app:v1"
+sh "docker build -t art-bar-app:v1 ."
 }
 }
 }
